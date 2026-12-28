@@ -2077,6 +2077,10 @@
       "howToConnect": "Comment se connecter à {{network}} avec {{walletName}}"
     },
     "amountSelector": {
+      "fundingTitle": "Obtenir des USDC sur Ethereum avec Bitpont",
+      "fundingNotice": "Alimentez votre propre portefeuille Ethereum. Gardez des ETH pour les frais de réseau. Bitpont peut percevoir une commission. Revenez ici pour effectuer séparément le dépôt en XUSD sur Rootstock.",
+      "fundingSwap": "Échanger des ETH sur Ethereum",
+      "fundingBridge": "Transférer des USDC depuis Base",
       "title": "Entrer le montant à déposer",
       "balance": "Solde",
       "dailyDepositLimits": "Limites de dépôt quotidiennes",

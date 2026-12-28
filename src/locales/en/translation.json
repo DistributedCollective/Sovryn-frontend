@@ -2084,6 +2084,10 @@
       "howToConnect": "How to connect to {{network}} with {{walletName}}"
     },
     "amountSelector": {
+      "fundingTitle": "Get USDC on Ethereum with Bitpont",
+      "fundingNotice": "Fund your own Ethereum wallet first. Keep ETH for gas. Bitpont may earn a fee. Return here for the separate XUSD deposit on Rootstock.",
+      "fundingSwap": "Swap ETH on Ethereum",
+      "fundingBridge": "Bridge USDC from Base",
       "title": "Enter amount to deposit",
       "balance": "Balance",
       "dailyDepositLimits": "Daily deposit limits",
