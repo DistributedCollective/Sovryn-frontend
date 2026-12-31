@@ -160,6 +160,22 @@ export const AmountSelector: React.FC = () => {
               >
                 {t(labels.fundingBridge)}
               </a>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/bridge/evm-56/usdc/ethereum/usdc/#bridgeTicket"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingBridgeBnb)}
+              </a>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/bridge/optimism/usdc/ethereum/usdc/#bridgeTicket"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingBridgeOptimism)}
+              </a>
             </details>
           )}
         </div>

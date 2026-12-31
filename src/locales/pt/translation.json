@@ -722,6 +722,8 @@
       "fundingTitle": "Obter USDC na Ethereum com a Bitpont",
       "fundingNotice": "Adicione fundos à sua própria carteira Ethereum. Reserve ETH para as taxas de rede. A Bitpont pode receber uma comissão. Volte aqui para fazer o depósito de XUSD na Rootstock em uma operação separada.",
       "fundingSwap": "Trocar ETH na Ethereum",
+      "fundingBridgeBnb": "Transferir Binance-Peg USDC da BNB Smart Chain",
+      "fundingBridgeOptimism": "Transferir USDC de Optimism",
       "fundingBridge": "Transferir USDC da Base",
       "title": "Insira a quantidade a ser depositada",
       "balance": "Saldo disponível",
