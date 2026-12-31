@@ -16,7 +16,10 @@ import { translations } from 'locales/i18n';
 import { useTranslation, Trans } from 'react-i18next';
 import { useIsBridgeDepositLocked } from 'app/pages/BridgeDepositPage/hooks/useIsBridgeDepositLocked';
 import { ErrorBadge } from 'app/components/Form/ErrorBadge';
-import { discordInvite } from 'utils/classifiers';
+import { discordInvite, isMainnet } from 'utils/classifiers';
+import { Chain } from 'types';
+import { useIsConnected } from 'app/hooks/useAccount';
+import { CrossBridgeAsset } from '../../types/cross-bridge-asset';
 import { Button, ButtonColor, ButtonSize } from 'app/components/Button';
 import { AssetValue } from 'app/components/AssetValue';
 
@@ -26,6 +29,7 @@ export const AmountSelector: React.FC = () => {
   );
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const connected = useIsConnected();
 
   const asset = useMemo(
     () =>
@@ -47,34 +51,36 @@ export const AmountSelector: React.FC = () => {
 
   const balance = useTokenBalance(chain!, asset);
 
-  const { value: limits, loading: limitsLoading } = useBridgeLimits(
-    chain!,
-    targetChain!,
-    asset,
-  );
+  const {
+    value: limits,
+    loading: limitsLoading,
+    error: limitsError,
+  } = useBridgeLimits(chain!, targetChain!, asset);
 
   const bridgeBalance = useBridgeTokenBalance(targetChain, asset, targetAsset!);
 
-  const isValid = useMemo(() => {
+  const { isValid, shortfall } = useMemo(() => {
     const bnAmount = bignumber(asset.toWei(value || '0'));
     const bnBalance = bignumber(balance.value || '0');
     const testBridgeBalance =
       bridgeBalance.value !== null
         ? bignumber(bridgeBalance.value).greaterThanOrEqualTo(bnAmount)
         : true;
-    return (
+    const withinLimits =
       !limitsLoading &&
       !balance.loading &&
       testBridgeBalance &&
-      bnBalance.greaterThanOrEqualTo(bnAmount) &&
       bnAmount.greaterThan(0) &&
       bnAmount.greaterThanOrEqualTo(limits.returnData.getMinPerToken) &&
       bnAmount.greaterThan(limits.returnData.getFeePerToken) &&
       bnAmount.lessThanOrEqualTo(limits.returnData.getMaxTokensAllowed) &&
       bignumber(limits.returnData.dailyLimit).greaterThanOrEqualTo(
         bnAmount.add(limits.returnData.spentToday),
-      )
-    );
+      );
+    return {
+      isValid: withinLimits && bnBalance.greaterThanOrEqualTo(bnAmount),
+      shortfall: withinLimits && bnBalance.lessThan(bnAmount),
+    };
   }, [
     asset,
     balance.loading,
@@ -88,6 +94,23 @@ export const AmountSelector: React.FC = () => {
     limitsLoading,
     value,
   ]);
+
+  const showFunding =
+    shortfall &&
+    isMainnet &&
+    connected &&
+    !bridgeDepositLocked &&
+    !limitsError &&
+    !balance.error &&
+    !bridgeBalance.error &&
+    /^\d+$/.test(balance.value) &&
+    chain === Chain.ETH &&
+    targetChain === Chain.RSK &&
+    sourceAsset === CrossBridgeAsset.USDC &&
+    targetAsset === CrossBridgeAsset.XUSD &&
+    asset.tokenContractAddress.toLowerCase() ===
+      '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+  const labels = translations.BridgeDepositPage.amountSelector;
 
   return (
     <div className="tw-flex tw-flex-col tw-items-center tw-w-96">
@@ -115,6 +138,46 @@ export const AmountSelector: React.FC = () => {
               />
             </p>
           </FormGroup>
+          {showFunding && (
+            <details className="tw-text-sm tw-mt-2">
+              <summary className="tw-cursor-pointer tw-underline">
+                {t(labels.fundingTitle)}
+              </summary>
+              <p className="tw-my-2">{t(labels.fundingNotice)}</p>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/swap/ethereum/eth/usdc/#swap-workspace"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingSwap)}
+              </a>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/#bridgeTicket"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingBridge)}
+              </a>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/bridge/evm-56/usdc/ethereum/usdc/#bridgeTicket"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingBridgeBnb)}
+              </a>
+              <a
+                className="tw-block tw-underline"
+                href="https://www.bitpont.com/bridge/optimism/usdc/ethereum/usdc/#bridgeTicket"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(labels.fundingBridgeOptimism)}
+              </a>
+            </details>
+          )}
         </div>
         <div className="tw-w-80">
           <div className="text-left tw-font-semibold tw-mt-4 tw-mb-2 tw-w-full">

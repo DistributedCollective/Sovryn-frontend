@@ -1,4 +1,14 @@
 {
+  "BridgeDepositPage": {
+    "amountSelector": {
+      "fundingTitle": "Obtener USDC en Ethereum con Bitpont",
+      "fundingNotice": "Añade fondos a tu propia cartera de Ethereum. Reserva ETH para el gas. Bitpont puede recibir una comisión. Vuelve aquí para realizar por separado el depósito de XUSD en Rootstock.",
+      "fundingSwap": "Cambiar ETH en Ethereum",
+      "fundingBridgeBnb": "Transferir Binance-Peg USDC desde BNB Smart Chain",
+      "fundingBridgeOptimism": "Transferir USDC desde Optimism",
+      "fundingBridge": "Transferir USDC desde Base"
+    }
+  },
   "common": {
     "back": "Volver",
     "min": "min",
